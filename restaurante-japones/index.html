@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura — Japanese Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+JP:wght@300;400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --dark: #0a0a0a;
+    --dark-2: #111111;
+    --dark-3: #1a1a1a;
+    --cream: #f5f0e8;
+    --text: #d4cdc4;
+    --text-dim: #7a7570;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+  .nav-logo span {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.75rem;
+    display: block;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+    margin-top: -4px;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #0a0a0a 0%, #0f0d0a 100%);
+  }
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.15;
+  }
+  .hero-lines::before, .hero-lines::after {
+    content: '';
+    position: absolute;
+    border: 1px solid var(--gold);
+  }
+  .hero-lines::before {
+    top: 10%; left: 5%;
+    right: 5%; bottom: 10%;
+  }
+  .hero-lines::after {
+    top: 13%; left: 8%;
+    right: 8%; bottom: 13%;
+  }
+
+  /* Japanese characters decoration */
+  .jp-deco {
+    position: absolute;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: rgba(201,168,76,0.06);
+    font-size: 18rem;
+    font-weight: 400;
+    line-height: 1;
+    user-select: none;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 2rem;
+  }
+  .hero-tag {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.8s forwards;
+  }
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2.5rem auto;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s 2s infinite;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 8rem 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+  .stagger-5 { transition-delay: 0.5s; }
+
+  /* ABOUT */
+  .about { background: var(--dark-2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+  .about-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .about-frame-inner {
+    position: absolute;
+    top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem;
+    background: linear-gradient(135deg, #1a1208, #0f0d0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .about-jp-char {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+  }
+  .about-jp-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .about-text p {
+    line-height: 1.9;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .about-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* PARALLAX STRIP */
+  .parallax-strip {
+    height: 300px;
+    background:
+      linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.7)),
+      linear-gradient(135deg, #1a1208 0%, #0a0a0a 50%, #0f0d0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .parallax-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .parallax-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-style: italic;
+    color: var(--cream);
+    font-weight: 300;
+  }
+  .parallax-attr {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+  .parallax-bg-text {
+    position: absolute;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 20rem;
+    color: rgba(201,168,76,0.03);
+    white-space: nowrap;
+    will-change: transform;
+  }
+
+  /* MENU */
+  .menu { background: var(--dark); }
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    margin: 3rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .menu-tab {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.3s, border-color 0.3s;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+  }
+  .menu-item {
+    background: var(--dark);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .menu-item:hover { background: var(--dark-3); }
+  .menu-item-info { flex: 1; }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .menu-item-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .menu-item-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .menu-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  /* EXPERIENCE */
+  .experience { background: var(--dark-2); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(201,168,76,0.08);
+    margin-top: 4rem;
+  }
+  .exp-card {
+    background: var(--dark-2);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .exp-card:hover {
+    background: var(--dark-3);
+    transform: translateY(-4px);
+  }
+  .exp-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .exp-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .exp-card-text {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+  .contact-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-info-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .contact-info-value {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: border-color 0.3s;
+    outline: none;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-textarea { height: 120px; }
+  .form-submit {
+    padding: 1rem 3rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    align-self: flex-start;
+  }
+  .form-submit:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 280px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { display: none; }
+    .jp-deco { font-size: 8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    桜
+    <span>Sakura Restaurant</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="jp-deco">桜</div>
+  <div class="hero-content">
+    <p class="hero-tag">桜 · Est. 2018 · Tokyo Cuisine</p>
+    <h1 class="hero-title">Sakura<br><em>Restaurant</em></h1>
+    <p class="hero-sub">Authentic Japanese Fine Dining</p>
+    <div class="hero-divider"></div>
+    <a href="#contact" class="hero-cta">Reserve a Table</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-frame"></div>
+        <div class="about-frame-inner">
+          <div class="about-jp-char">和</div>
+          <div class="about-jp-label">Wa · Harmony</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal stagger-1">Where tradition<br>meets <em>artistry</em></h2>
+        <p class="reveal stagger-2" style="margin-top:2rem;">Sakura was born from a deep reverence for Japanese culinary tradition. Our head chef trained for over a decade in Kyoto and Tokyo, mastering the art of omakase before bringing that philosophy to the heart of the city.</p>
+        <p class="reveal stagger-3">Every dish is a meditation — seasonal ingredients treated with patience, technique refined over years, and presentation inspired by the principles of wabi-sabi. We believe food is ceremony.</p>
+        <div class="about-stats reveal stagger-4">
+          <div>
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">Years of craft</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="48">0</div>
+            <div class="stat-label">Seats only</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="98">0</div>
+            <div class="stat-label">% satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX QUOTE -->
+<div class="parallax-strip">
+  <div class="parallax-bg-text" id="parallaxText">一期一会　一期一会　一期一会</div>
+  <div class="parallax-inner reveal">
+    <p class="parallax-quote">"One time, one meeting — treasure each moment."</p>
+    <p class="parallax-attr">一期一会 · Ichi-go ichi-e</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <p class="section-label reveal">Culinary Journey</p>
+    <h2 class="section-title reveal stagger-1">Our <em>Menu</em></h2>
+
+    <div class="menu-tabs reveal stagger-2">
+      <button class="menu-tab active" data-tab="starters">Starters</button>
+      <button class="menu-tab" data-tab="sushi">Sushi & Sashimi</button>
+      <button class="menu-tab" data-tab="mains">Main Courses</button>
+      <button class="menu-tab" data-tab="desserts">Desserts</button>
+    </div>
+
+    <div class="menu-panel active" id="tab-starters">
+      <div class="menu-grid">
+        <div class="menu-item reveal stagger-1">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">枝豆</div>
+            <div class="menu-item-name">Edamame</div>
+            <div class="menu-item-desc">Steamed young soybeans, sea salt, yuzu zest</div>
+          </div>
+          <div class="menu-item-price">$8</div>
+        </div>
+        <div class="menu-item reveal stagger-2">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">味噌汁</div>
+            <div class="menu-item-name">Miso Shiru</div>
+            <div class="menu-item-desc">Traditional white miso, tofu, wakame, spring onion</div>
+          </div>
+          <div class="menu-item-price">$10</div>
+        </div>
+        <div class="menu-item reveal stagger-3">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">餃子</div>
+            <div class="menu-item-name">Gyoza</div>
+            <div class="menu-item-desc">Pan-fried dumplings, pork & ginger, ponzu dipping sauce</div>
+          </div>
+          <div class="menu-item-price">$14</div>
+        </div>
+        <div class="menu-item reveal stagger-4">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">唐揚げ</div>
+            <div class="menu-item-name">Karaage</div>
+            <div class="menu-item-desc">Crispy fried chicken, lemon, kewpie mayo</div>
+          </div>
+          <div class="menu-item-price">$16</div>
+        </div>
+        <div class="menu-item reveal stagger-5">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">茶碗蒸し</div>
+            <div class="menu-item-name">Chawanmushi</div>
+            <div class="menu-item-desc">Silky egg custard, dashi, shiitake, prawn</div>
+          </div>
+          <div class="menu-item-price">$18</div>
+        </div>
+        <div class="menu-item reveal stagger-1">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">牡蠣</div>
+            <div class="menu-item-name">Kaki Ponzu</div>
+            <div class="menu-item-desc">Fresh oysters, ponzu granita, tobiko</div>
+          </div>
+          <div class="menu-item-price">$22</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-sushi">
+      <div class="menu-grid">
+        <div class="menu-item reveal stagger-1">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">刺身</div>
+            <div class="menu-item-name">Sashimi Selection</div>
+            <div class="menu-item-desc">Chef's choice of 9 pieces, seasonal fish</div>
+          </div>
+          <div class="menu-item-price">$38</div>
+        </div>
+        <div class="menu-item reveal stagger-2">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">握り寿司</div>
+            <div class="menu-item-name">Nigiri Omakase</div>
+            <div class="menu-item-desc">8-piece chef's selection, hand-pressed</div>
+          </div>
+          <div class="menu-item-price">$45</div>
+        </div>
+        <div class="menu-item reveal stagger-3">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">鮪</div>
+            <div class="menu-item-name">Toro Nigiri</div>
+            <div class="menu-item-desc">Fatty bluefin tuna, 2 pieces, fresh wasabi</div>
+          </div>
+          <div class="menu-item-price">$28</div>
+        </div>
+        <div class="menu-item reveal stagger-4">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">龍巻き</div>
+            <div class="menu-item-name">Dragon Roll</div>
+            <div class="menu-item-desc">Prawn tempura, avocado, eel sauce</div>
+          </div>
+          <div class="menu-item-price">$24</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-mains">
+      <div class="menu-grid">
+        <div class="menu-item reveal stagger-1">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">ラーメン</div>
+            <div class="menu-item-name">Tonkotsu Ramen</div>
+            <div class="menu-item-desc">24-hour pork bone broth, chashu, soft egg, nori</div>
+          </div>
+          <div class="menu-item-price">$26</div>
+        </div>
+        <div class="menu-item reveal stagger-2">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">黒毛和牛</div>
+            <div class="menu-item-name">Wagyu A5</div>
+            <div class="menu-item-desc">200g Japanese Wagyu striploin, tare glaze, wasabi</div>
+          </div>
+          <div class="menu-item-price">$95</div>
+        </div>
+        <div class="menu-item reveal stagger-3">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">鴨</div>
+            <div class="menu-item-name">Kamo Teriyaki</div>
+            <div class="menu-item-desc">Duck breast, house teriyaki, pickled daikon, rice</div>
+          </div>
+          <div class="menu-item-price">$42</div>
+        </div>
+        <div class="menu-item reveal stagger-4">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">天ぷら</div>
+            <div class="menu-item-name">Tempura Moriawase</div>
+            <div class="menu-item-desc">Seasonal vegetables & prawn, tsuyu dipping broth</div>
+          </div>
+          <div class="menu-item-price">$34</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-desserts">
+      <div class="menu-grid">
+        <div class="menu-item reveal stagger-1">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">抹茶</div>
+            <div class="menu-item-name">Matcha Parfait</div>
+            <div class="menu-item-desc">Ceremonial matcha, azuki, mochi, vanilla ice cream</div>
+          </div>
+          <div class="menu-item-price">$14</div>
+        </div>
+        <div class="menu-item reveal stagger-2">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">大福</div>
+            <div class="menu-item-name">Daifuku Mochi</div>
+            <div class="menu-item-desc">Handmade mochi, seasonal filling, kinako</div>
+          </div>
+          <div class="menu-item-price">$12</div>
+        </div>
+        <div class="menu-item reveal stagger-3">
+          <div class="menu-item-info">
+            <div class="menu-item-jp">黒胡麻</div>
+            <div class="menu-item-name">Black Sesame Panna Cotta</div>
+            <div class="menu-item-desc">Kurogoma, coconut milk, yuzu curd</div>
+          </div>
+          <div class="menu-item-price">$13</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <p class="section-label reveal">Why Sakura</p>
+    <h2 class="section-title reveal stagger-1">The <em>Experience</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal stagger-1">
+        <span class="exp-icon">🍵</span>
+        <div class="exp-card-title">Omakase Philosophy</div>
+        <p class="exp-card-text">Trust the chef. Our omakase experience lets the kitchen guide you through a seasonal journey, course by course.</p>
+      </div>
+      <div class="exp-card reveal stagger-2">
+        <span class="exp-icon">🌸</span>
+        <div class="exp-card-title">Seasonal Ingredients</div>
+        <p class="exp-card-text">Our menu changes with the seasons. What arrives fresh from Japan today shapes what we serve tomorrow.</p>
+      </div>
+      <div class="exp-card reveal stagger-3">
+        <span class="exp-icon">🍶</span>
+        <div class="exp-card-title">Sake Pairing</div>
+        <p class="exp-card-text">Our sommelier curates a sake and Japanese whisky selection to complement every dish on the menu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label reveal">Find Us</p>
+    <h2 class="section-title reveal stagger-1">Reserve Your <em>Table</em></h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item reveal stagger-1">
+          <span class="contact-info-label">Address</span>
+          <span class="contact-info-value">12 Blossom Street, City Centre</span>
+        </div>
+        <div class="contact-info-item reveal stagger-2">
+          <span class="contact-info-label">Phone</span>
+          <span class="contact-info-value">+1 (555) 123-4567</span>
+        </div>
+        <div class="contact-info-item reveal stagger-3">
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-value">reservations@sakura-restaurant.com</span>
+        </div>
+        <div class="contact-info-item reveal stagger-4">
+          <span class="contact-info-label">Hours</span>
+          <span class="contact-info-value">Tue – Sun · Lunch 12:00–14:30 · Dinner 18:00–23:00</span>
+        </div>
+        <div class="contact-info-item reveal stagger-5">
+          <span class="contact-info-label">Reservations</span>
+          <span class="contact-info-value">Recommended · Walk-ins subject to availability</span>
+        </div>
+      </div>
+      <div class="contact-form reveal stagger-2">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date & Guests</label>
+          <input type="text" class="form-input" placeholder="e.g. June 15, 2 guests">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special requests</label>
+          <textarea class="form-textarea" placeholder="Allergies, celebrations, preferences..."></textarea>
+        </div>
+        <button class="form-submit">Request Reservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">桜 Sakura</div>
+  <div class="footer-copy">© 2026 Sakura Restaurant. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Reserve</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Counter animation
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current);
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // Parallax
+  const parallaxText = document.getElementById('parallaxText');
+  window.addEventListener('scroll', () => {
+    if (!parallaxText) return;
+    const rect = parallaxText.closest('.parallax-strip').getBoundingClientRect();
+    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+    parallaxText.style.transform = `translateX(${progress * -120}px)`;
+  }, { passive: true });
+
+  // Menu tabs
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      // Re-observe new items
+      document.querySelectorAll('.menu-panel.active .reveal').forEach(el => {
+        el.classList.remove('visible');
+        setTimeout(() => observer.observe(el), 10);
+      });
+    });
+  });
+</script>
+</body>
+</html>

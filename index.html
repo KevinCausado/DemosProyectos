@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Causado — Web Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0c0c0c;
+    color: #f0ede8;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  header {
+    padding: 4rem 4rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: #e63329; }
+  .header-desc {
+    max-width: 360px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    margin-top: 0.5rem;
+  }
+  .header-contact {
+    text-align: right;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 2;
+    letter-spacing: 0.05em;
+  }
+  .header-contact a { color: #e63329; text-decoration: none; }
+  main { padding: 4rem; }
+  .grid-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 2rem;
+  }
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+  .demo-card {
+    background: #111;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .demo-card:hover { background: #181818; }
+  .demo-card:hover .demo-arrow { transform: translate(4px, -4px); }
+  .demo-thumb {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    position: relative;
+    overflow: hidden;
+  }
+  .demo-thumb-japanese {
+    background: linear-gradient(135deg, #0f0d0a, #1a1208);
+    color: rgba(201,168,76,0.15);
+    font-size: 6rem;
+  }
+  .demo-thumb-gym {
+    background: linear-gradient(135deg, #120808, #1a0a0a);
+    color: rgba(230,51,41,0.12);
+    font-size: 3.5rem;
+  }
+  .demo-thumb-clinic {
+    background: linear-gradient(135deg, #f3ede5, #e8ddd4);
+    color: rgba(196,168,130,0.25);
+  }
+  .demo-info { padding: 2rem; flex: 1; display: flex; flex-direction: column; }
+  .demo-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .tag-japanese { color: #c9a84c; }
+  .tag-gym { color: #e63329; }
+  .tag-clinic { color: #c4a882; }
+  .demo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .demo-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .demo-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .demo-tech {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .tech-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+    padding: 0.2rem 0.6rem;
+  }
+  .demo-arrow {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.2);
+    transition: transform 0.3s;
+  }
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 768px) {
+    header, main { padding: 2rem 1.5rem; }
+    .header-top { flex-direction: column; gap: 1.5rem; }
+    .header-contact { text-align: left; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Kevin<br><span>Causado</span></h1>
+      <p class="header-desc">Premium business websites with scroll animations. Each project is custom-built — no templates, no shortcuts.</p>
+    </div>
+    <div class="header-contact">
+      <div>Upwork · Web Developer</div>
+      <div>Vue.js · Nuxt · HTML/CSS · JS</div>
+      <div style="margin-top:0.5rem;"><a href="https://www.upwork.com/freelancers/kevincausado" target="_blank">View Upwork Profile →</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="grid-label">Live Demo Projects</p>
+  <div class="demos-grid">
+
+    <a href="restaurante-japones/index.html" class="demo-card">
+      <div class="demo-thumb demo-thumb-japanese">桜</div>
+      <div class="demo-info">
+        <span class="demo-tag tag-japanese">Restaurant · Fine Dining</span>
+        <div class="demo-name">Sakura Restaurant</div>
+        <div class="demo-desc">Japanese fine dining — dark gold theme, tabbed menu with Japanese characters, parallax quote strip and scroll reveal animations.</div>
+        <div class="demo-footer">
+          <div class="demo-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JS</span>
+            <span class="tech-tag">Animations</span>
+          </div>
+          <span class="demo-arrow">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="gimnasio/index.html" class="demo-card">
+      <div class="demo-thumb demo-thumb-gym">FORGE</div>
+      <div class="demo-info">
+        <span class="demo-tag tag-gym">Gym · Fitness</span>
+        <div class="demo-name">Forge Gym</div>
+        <div class="demo-desc">High-energy fitness brand — bold red/black, animated marquee, 3-tier pricing cards, 6 class types, and animated counters.</div>
+        <div class="demo-footer">
+          <div class="demo-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JS</span>
+            <span class="tech-tag">Animations</span>
+          </div>
+          <span class="demo-arrow">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="clinica-estetica/index.html" class="demo-card">
+      <div class="demo-thumb demo-thumb-clinic" style="color: rgba(196,168,130,0.3); font-family: 'Georgia', serif; font-style: italic; font-size: 2.5rem; font-weight: 400;">Lumière</div>
+      <div class="demo-info">
+        <span class="demo-tag tag-clinic">Clinic · Aesthetics</span>
+        <div class="demo-name">Lumière Clinic</div>
+        <div class="demo-desc">Luxury aesthetic clinic — light cream theme, split hero, 6 treatments with pricing, team section and parallax dark strip.</div>
+        <div class="demo-footer">
+          <div class="demo-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JS</span>
+            <span class="tech-tag">Animations</span>
+          </div>
+          <span class="demo-arrow">↗</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Kevin Causado — Web Development</span>
+  <span>Built with HTML · CSS · Vanilla JS</span>
+</footer>
+
+</body>
+</html>

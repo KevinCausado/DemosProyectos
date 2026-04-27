@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Aesthetic Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Cormorant:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #c4a882;
+    --rose-light: #ddc9ae;
+    --rose-pale: #f5ede3;
+    --sage: #8a9e8c;
+    --cream: #faf7f3;
+    --cream-2: #f3ede5;
+    --dark: #1c1916;
+    --dark-2: #2a2520;
+    --text: #6b6460;
+    --text-light: #9e9894;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--rose); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.5s, padding 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,243,0.96);
+    backdrop-filter: blur(12px);
+    padding: 1.2rem 4rem;
+    box-shadow: 0 1px 0 rgba(196,168,130,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span {
+    color: var(--rose);
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-book {
+    padding: 0.6rem 1.6rem;
+    background: var(--dark) !important;
+    color: var(--cream) !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.15em !important;
+    transition: background 0.3s !important;
+  }
+  .nav-book:hover { background: var(--dark-2) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 5rem;
+    background: var(--cream);
+    position: relative;
+    z-index: 2;
+  }
+  .hero-right {
+    background: var(--cream-2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(196,168,130,0.18) 0%, transparent 60%),
+      linear-gradient(135deg, #f3ede5 0%, #ede4d8 100%);
+  }
+  .hero-right-circle {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,168,130,0.25);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-right-circle-2 {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,168,130,0.4);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-right-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .hero-right-word {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: 9rem;
+    font-weight: 300;
+    color: rgba(196,168,130,0.3);
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-right-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-top: 1rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--dark);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--rose-light);
+    margin: 2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .btn-dark {
+    padding: 0.9rem 2.2rem;
+    background: var(--dark);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    transition: background 0.3s;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: var(--dark-2); }
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(196,168,130,0.5);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--rose); color: var(--dark); }
+
+  .hero-awards {
+    display: flex;
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(196,168,130,0.2);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.4s forwards;
+  }
+  .hero-award {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .award-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .award-label {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* COMMON */
+  section { padding: 8rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 25px;
+    height: 1px;
+    background: var(--rose-light);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .stagger-1 { transition-delay: 0.08s; }
+  .stagger-2 { transition-delay: 0.16s; }
+  .stagger-3 { transition-delay: 0.24s; }
+  .stagger-4 { transition-delay: 0.32s; }
+  .stagger-5 { transition-delay: 0.40s; }
+  .stagger-6 { transition-delay: 0.48s; }
+
+  /* PHILOSOPHY */
+  .philosophy { background: var(--cream-2); }
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+    align-items: center;
+    margin-top: 5rem;
+  }
+  .philosophy-visual {
+    position: relative;
+    height: 520px;
+  }
+  .phil-card {
+    position: absolute;
+    background: var(--cream);
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  }
+  .phil-card-main {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--dark);
+    color: var(--cream);
+  }
+  .phil-main-word {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(196,168,130,0.4);
+    line-height: 1;
+  }
+  .phil-main-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    margin-top: 1rem;
+  }
+  .phil-card-stat {
+    bottom: -2rem;
+    right: -2rem;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--rose-pale);
+    border: 1px solid rgba(196,168,130,0.3);
+    text-align: center;
+  }
+  .phil-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .phil-stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 0.3rem;
+  }
+  .phil-card-top {
+    top: -2rem;
+    left: -2rem;
+    padding: 1.2rem 1.8rem;
+    background: var(--rose);
+  }
+  .phil-top-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .philosophy-text p {
+    font-size: 0.98rem;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .philosophy-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .value-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem;
+    background: var(--cream);
+    border: 1px solid rgba(196,168,130,0.15);
+  }
+  .value-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    font-weight: 400;
+  }
+  .value-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+  .services-desc {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(196,168,130,0.15);
+  }
+  .service-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    transform-origin: left;
+  }
+  .service-card:hover { background: var(--cream-2); transform: translateY(-3px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(196,168,130,0.3);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .service-price {
+    font-size: 0.78rem;
+    color: var(--rose);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* QUOTE STRIP */
+  .quote-strip {
+    background: var(--dark);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-bg {
+    position: absolute;
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: 20rem;
+    color: rgba(196,168,130,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .quote-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .quote-mark {
+    font-family: 'Cormorant', serif;
+    font-size: 5rem;
+    color: var(--rose);
+    line-height: 0.5;
+    margin-bottom: 1.5rem;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+  .quote-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    margin-top: 2rem;
+  }
+
+  /* TEAM */
+  .team { background: var(--cream-2); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .team-card {
+    background: var(--cream);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.07);
+  }
+  .team-photo {
+    height: 280px;
+    background: var(--cream-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-photo-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ede4d8, #ddd0c2);
+  }
+  .team-photo-initial {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(196,168,130,0.5);
+  }
+  .team-info { padding: 1.8rem; }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+  .team-role {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .team-bio {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 7rem;
+    margin-top: 4rem;
+  }
+  .contact-info-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(196,168,130,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .contact-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+  }
+  .contact-value { font-size: 0.92rem; color: var(--dark); }
+  .contact-note {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-top: 2rem;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .form-input, .form-select, .form-textarea {
+    background: var(--cream-2);
+    border: 1px solid rgba(196,168,130,0.2);
+    color: var(--dark);
+    padding: 0.85rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: border-color 0.3s;
+    outline: none;
+    resize: none;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-light); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--rose);
+    background: #fff;
+  }
+  .form-textarea { height: 110px; }
+  .form-submit {
+    padding: 1rem 2.5rem;
+    background: var(--dark);
+    border: none;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--dark-2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 3.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+  .footer-logo span { color: var(--rose); font-style: italic; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--rose-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.9rem 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 9rem 1.5rem 4rem; }
+    .hero-right { height: 260px; }
+    .philosophy-grid, .services-intro, .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .philosophy-visual { height: 300px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; }
+    .footer-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumi<span>ère</span></a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#services">Treatments</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact" class="nav-book">Book a Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Aesthetic Medicine · Est. 2015</p>
+    <h1 class="hero-title">
+      Your skin,<br>
+      <em>reimagined</em><br>
+      with care.
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">We combine advanced medical aesthetics with a deeply personal approach. Every treatment is tailored, every result is natural.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-dark">Book Consultation</a>
+      <a href="#services" class="btn-outline">Our Treatments</a>
+    </div>
+    <div class="hero-awards">
+      <div class="hero-award">
+        <span class="award-num" data-target="11">0</span>
+        <span class="award-label">Years of practice</span>
+      </div>
+      <div class="hero-award">
+        <span class="award-num" data-target="4800">0</span>
+        <span class="award-label">Patients treated</span>
+      </div>
+      <div class="hero-award">
+        <span class="award-num" data-target="98">0</span>
+        <span class="award-label">% satisfaction</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-right-circle"></div>
+    <div class="hero-right-circle-2"></div>
+    <div class="hero-right-text">
+      <div class="hero-right-word">Lumière</div>
+      <div class="hero-right-label">Light · Beauty · Science</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="container">
+    <div class="philosophy-grid">
+      <div class="philosophy-visual reveal-left">
+        <div class="phil-card phil-card-top">
+          <div class="phil-top-text">Medically Certified</div>
+        </div>
+        <div class="phil-card phil-card-main">
+          <div class="phil-main-word">Beauté</div>
+          <div class="phil-main-label">Natural results, always</div>
+        </div>
+        <div class="phil-card phil-card-stat">
+          <div class="phil-stat-num">4.9</div>
+          <div class="phil-stat-label">Average<br>rating</div>
+        </div>
+      </div>
+      <div class="philosophy-text">
+        <p class="section-eyebrow reveal">Our Approach</p>
+        <h2 class="section-title reveal stagger-1">Science<br>meets <em>beauty</em></h2>
+        <p class="reveal stagger-2" style="margin-top:2rem;">At Lumière, we practice a philosophy of subtle enhancement. We don't chase trends — we listen to each patient and craft a plan that respects their natural features while addressing their concerns.</p>
+        <p class="reveal stagger-3">Our medical team combines years of clinical training with an eye for aesthetics. Every procedure is performed with precision, care and the highest safety standards.</p>
+        <div class="philosophy-values reveal stagger-4">
+          <div class="value-item">
+            <span class="value-name">Natural Results</span>
+            <span class="value-desc">We enhance, never alter. Your face, only refreshed.</span>
+          </div>
+          <div class="value-item">
+            <span class="value-name">Full Consultation</span>
+            <span class="value-desc">Every patient gets a detailed assessment before any treatment.</span>
+          </div>
+          <div class="value-item">
+            <span class="value-name">Medical Safety</span>
+            <span class="value-desc">All procedures performed by certified medical professionals.</span>
+          </div>
+          <div class="value-item">
+            <span class="value-name">Ongoing Care</span>
+            <span class="value-desc">We follow up after every treatment, always.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-intro">
+      <div>
+        <p class="section-eyebrow reveal">What We Offer</p>
+        <h2 class="section-title reveal stagger-1">Our <em>Treatments</em></h2>
+      </div>
+      <p class="services-desc reveal stagger-2">Each treatment at Lumière is a medical-grade procedure performed by licensed practitioners. We use only certified products and the latest equipment.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal stagger-1">
+        <div class="service-num">01</div>
+        <div class="service-name">Botulinum Toxin</div>
+        <div class="service-desc">Smooth dynamic wrinkles on the forehead, frown lines and crow's feet. Natural movement preserved.</div>
+        <div class="service-price">From $250 per area</div>
+      </div>
+      <div class="service-card reveal stagger-2">
+        <div class="service-num">02</div>
+        <div class="service-name">Dermal Fillers</div>
+        <div class="service-desc">Restore volume, define contours and hydrate from within. Lips, cheeks, jawline and tear troughs.</div>
+        <div class="service-price">From $350 per syringe</div>
+      </div>
+      <div class="service-card reveal stagger-3">
+        <div class="service-num">03</div>
+        <div class="service-name">Skin Boosters</div>
+        <div class="service-desc">Deep hydration with hyaluronic acid microinjections. Radiant, plump skin from the inside out.</div>
+        <div class="service-price">From $280 per session</div>
+      </div>
+      <div class="service-card reveal stagger-4">
+        <div class="service-num">04</div>
+        <div class="service-name">Chemical Peels</div>
+        <div class="service-desc">Resurface and renew. Targets pigmentation, texture, acne scars and uneven tone.</div>
+        <div class="service-price">From $180 per session</div>
+      </div>
+      <div class="service-card reveal stagger-5">
+        <div class="service-num">05</div>
+        <div class="service-name">Laser Treatments</div>
+        <div class="service-desc">Medical-grade laser for hair removal, pigmentation, vascular lesions and skin resurfacing.</div>
+        <div class="service-price">From $150 per session</div>
+      </div>
+      <div class="service-card reveal stagger-6">
+        <div class="service-num">06</div>
+        <div class="service-name">Facial Mesotherapy</div>
+        <div class="service-desc">Cocktail of vitamins, minerals and amino acids delivered directly into the skin. Glow guaranteed.</div>
+        <div class="service-price">From $220 per session</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE STRIP -->
+<div class="quote-strip">
+  <div class="quote-bg" id="quoteBg">Lumière</div>
+  <div class="quote-content">
+    <div class="quote-mark reveal">"</div>
+    <p class="quote-text reveal stagger-1">Beauty is not about looking younger. It is about looking like the best version of yourself — at any age.</p>
+    <p class="quote-author reveal stagger-2">Dr. Claire Moreau · Medical Director, Lumière</p>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="container">
+    <p class="section-eyebrow reveal">The Experts</p>
+    <h2 class="section-title reveal stagger-1">Meet Our <em>Team</em></h2>
+    <div class="team-grid">
+      <div class="team-card reveal stagger-1">
+        <div class="team-photo">
+          <div class="team-photo-bg"></div>
+          <div class="team-photo-initial">C</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Claire Moreau</div>
+          <div class="team-role">Medical Director · Aesthetic Medicine</div>
+          <div class="team-bio">Board-certified in aesthetic medicine with 14 years of clinical experience. Specialist in natural facial harmonisation and preventive aesthetics.</div>
+        </div>
+      </div>
+      <div class="team-card reveal stagger-2">
+        <div class="team-photo">
+          <div class="team-photo-bg" style="background: linear-gradient(135deg, #e8ddd4, #d4c8bc);"></div>
+          <div class="team-photo-initial">S</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Sofia Reyes</div>
+          <div class="team-role">Dermatologist · Laser Specialist</div>
+          <div class="team-bio">Dermatology specialist with extensive training in laser technologies and skin resurfacing. Fluent in English and Spanish.</div>
+        </div>
+      </div>
+      <div class="team-card reveal stagger-3">
+        <div class="team-photo">
+          <div class="team-photo-bg" style="background: linear-gradient(135deg, #dde4dc, #ccd4cb);"></div>
+          <div class="team-photo-initial">M</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Maya Thornton</div>
+          <div class="team-role">Senior Aesthetician · Skin Therapist</div>
+          <div class="team-bio">Certified skin therapist specialising in advanced facials, chemical peels and post-treatment skincare protocols.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-eyebrow reveal">Get in Touch</p>
+    <h2 class="section-title reveal stagger-1">Book a <em>Consultation</em></h2>
+    <div class="contact-wrap">
+      <div>
+        <div class="contact-info-item reveal stagger-1">
+          <span class="contact-label">Address</span>
+          <span class="contact-value">28 Harley Street, Medical Quarter</span>
+        </div>
+        <div class="contact-info-item reveal stagger-2">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+1 (555) 234-5678</span>
+        </div>
+        <div class="contact-info-item reveal stagger-3">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">hello@lumiere-clinic.com</span>
+        </div>
+        <div class="contact-info-item reveal stagger-4">
+          <span class="contact-label">Hours</span>
+          <span class="contact-value">Mon – Fri: 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="contact-info-item reveal stagger-5">
+          <span class="contact-label">Saturday</span>
+          <span class="contact-value">10:00 AM – 4:00 PM · By appointment only</span>
+        </div>
+        <p class="contact-note reveal stagger-5">All consultations are complimentary and fully confidential. We recommend booking at least 3 days in advance.</p>
+      </div>
+      <div class="contact-form reveal stagger-2">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Sophie">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Williams">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="sophie@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Treatment of Interest</label>
+          <select class="form-select">
+            <option value="">Select a treatment...</option>
+            <option>Botulinum Toxin</option>
+            <option>Dermal Fillers</option>
+            <option>Skin Boosters</option>
+            <option>Chemical Peels</option>
+            <option>Laser Treatments</option>
+            <option>Facial Mesotherapy</option>
+            <option>Not sure — I'd like advice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell us about your concerns</label>
+          <textarea class="form-textarea" placeholder="Describe your skin concerns or goals..."></textarea>
+        </div>
+        <button class="form-submit">Request Consultation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lumi<span>ère</span></div>
+  <div class="footer-copy">© 2026 Lumière Aesthetic Clinic. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Treatments</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Book</a>
+  </div>
+</footer>
+
+<script>
+  // Nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Counter
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current);
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // Parallax quote bg
+  const quoteBg = document.getElementById('quoteBg');
+  window.addEventListener('scroll', () => {
+    if (!quoteBg) return;
+    const rect = quoteBg.closest('.quote-strip').getBoundingClientRect();
+    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+    quoteBg.style.transform = `translate(-50%, -50%) translateX(${progress * -80}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
